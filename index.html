@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unblocked Games Proxy</title>
+    <style>
+        body { background: #1a1a1a; color: #fff; font-family: Arial; text-align: center; padding: 20px; }
+        input { padding: 10px; width: 300px; font-size: 16px; }
+        button { padding: 10px 20px; background: #4CAF50; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        button:hover { background: #45a049; }
+        iframe { width: 100%; height: 500px; border: none; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <h1>Unblocked Games Proxy</h1>
+    <p>Enter a gaming site (e.g., coolmathgames.com):</p>
+    <input type="text" id="gameUrl" placeholder="https://coolmathgames.com">
+    <button onclick="loadGame()">Unblock It</button>
+    <div id="gameFrame"></div>
+    <script>
+        function loadGame() {
+            const url = document.getElementById('gameUrl').value;
+            if (url) {
+                // Use a public CORS proxy to avoid blocks (replace if blocked)
+                const proxyUrl = 'https://cors-anywhere.herokuapp.com/';
+                const targetUrl = url.startsWith('http') ? url : 'https://' + url;
+                document.getElementById('gameFrame').innerHTML = `<iframe src="${proxyUrl}${targetUrl}" frameborder="0"></iframe>`;
+            } else {
+                alert('Yo, type a damn URL.');
+            }
+        }
+    </script>
+</body>
+</html>
